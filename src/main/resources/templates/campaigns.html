@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title th:text="#{campaign.list}"></title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2" th:text="#{campaign.management.panel}"></h1>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            <h3 class="h5 mb-0" th:text="#{campaign.add.new}"></h3>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/campaigns}" th:object="${campaign}" method="post">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-3">
+                        <label for="name" class="form-label" th:text="#{campaign.name}"></label>
+                        <input type="text" id="name" th:field="*{name}" class="form-control" required/>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="description" class="form-label" th:text="#{campaign.description}"></label>
+                        <input type="text" id="description" th:field="*{description}" class="form-control" required/>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="startDate" class="form-label" th:text="#{campaign.start.date}"></label>
+                        <input type="date" id="startDate" th:field="*{startDate}" class="form-control" required/>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="endDate" class="form-label" th:text="#{campaign.end.date}"></label>
+                        <input type="date" id="endDate" th:field="*{endDate}" class="form-control" required/>
+                    </div>
+                    <div class="col-md-1">
+                        <button type="submit" class="btn btn-primary w-100" th:text="#{campaign.add}"></button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h3 class="h5 mb-0" th:text="#{campaign.list}"></h3>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped table-hover">
+                    <thead class="table-dark">
+                    <tr>
+                        <th th:text="#{campaign.id}"></th>
+                        <th th:text="#{campaign.name}"></th>
+                        <th th:text="#{campaign.description}"></th>
+                        <th th:text="#{campaign.start.date}"></th>
+                        <th th:text="#{campaign.end.date}"></th>
+                        <th class="text-center" th:text="#{campaign.actions}"></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${campaigns}">
+                        <td th:text="${c.id}"></td>
+                        <td th:text="${c.name}"></td>
+                        <td th:text="${c.description}"></td>
+                        <td th:text="${c.startDate}"></td>
+                        <td th:text="${c.endDate}"></td>
+                        <td class="text-center">
+                            <a th:href="@{/campaigns/edit/{id}(id=${c.id})}" class="btn btn-sm btn-warning me-1">
+                                <i class="bi bi-pencil-square"></i> <span th:text="#{campaign.edit}"></span>
+                            </a>
+                            <a th:href="@{/campaigns/delete/{id}(id=${c.id})}" class="btn btn-sm btn-danger"
+                               th:onclick="'return confirm(\'' + #{campaign.delete.confirm} + '\');'">
+                                <i class="bi bi-trash"></i> <span th:text="#{campaign.delete}"></span>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
